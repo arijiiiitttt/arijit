@@ -1,436 +1,949 @@
 {
-  "_help": "name -> { frames: [atlas frame names], fps, loop (default true) }. Sprites face RIGHT; the engine mirrors them for left. Add new entries freely; the engine only requires the names it uses (missing ones fall back to 'idle').",
-  "idle": {
-    "frames": [
-      "stand_front",
-      "stand_front",
-      "stand_smile"
-    ],
-    "fps": 0.6
-  },
-  "look": {
-    "frames": [
-      "stand_side"
-    ],
-    "fps": 1
-  },
-  "turn_back": {
-    "frames": [
-      "stand_back"
-    ],
-    "fps": 1
-  },
-  "walk_side": {
-    "frames": [
-      "walk_side_0",
-      "walk_side_1",
-      "walk_side_2",
-      "walk_side_1"
-    ],
-    "fps": 7
-  },
-  "walk_down": {
-    "frames": [
-      "front_0",
-      "front_1",
-      "front_2",
-      "front_3",
-      "front_4",
-      "front_5"
-    ],
-    "fps": 9
-  },
-  "walk_up": {
-    "frames": [
-      "back_0",
-      "back_1",
-      "back_2",
-      "back_3"
-    ],
-    "fps": 8
-  },
-  "run_side": {
-    "frames": [
-      "run_side_0",
-      "run_side_1",
-      "run34_0",
-      "run34_1"
-    ],
-    "fps": 12
-  },
-  "run_diag": {
-    "frames": [
-      "run_side_2",
-      "run_side_3",
-      "run_side_4"
-    ],
-    "fps": 11
-  },
-  "run_down": {
-    "frames": [
-      "run_front_0",
-      "run_front_1",
-      "run_front_2",
-      "run_front_3"
-    ],
-    "fps": 12
-  },
-  "run_up": {
-    "frames": [
-      "back_4",
-      "back_5",
-      "back_6",
-      "back_7",
-      "back_0",
-      "back_1",
-      "back_2",
-      "back_3"
-    ],
-    "fps": 15
-  },
-  "sit_a": {
-    "frames": [
-      "sit_cross"
-    ],
-    "fps": 1
-  },
-  "sit_b": {
-    "frames": [
-      "sit_idle"
-    ],
-    "fps": 1
-  },
-  "sit_c": {
-    "frames": [
-      "sit_hug"
-    ],
-    "fps": 1
-  },
-  "sit_d": {
-    "frames": [
-      "sit_hands"
-    ],
-    "fps": 1
-  },
-  "sit_e": {
-    "frames": [
-      "sit_lean"
-    ],
-    "fps": 1
-  },
-  "sit_side": {
-    "frames": [
-      "sit_side"
-    ],
-    "fps": 1
-  },
-  "sit_sleepy": {
-    "frames": [
-      "sit_sleepy",
-      "sit_hands"
-    ],
-    "fps": 0.4
-  },
-  "sleep": {
-    "frames": [
-      "sleep_1",
-      "sleep_0"
-    ],
-    "fps": 0.7
-  },
-  "sleep_b": {
-    "frames": [
-      "sleep_3",
-      "sleep_2"
-    ],
-    "fps": 0.7
-  },
-  "climb": {
-    "frames": [
-      "climb_0",
-      "climb_1"
-    ],
-    "fps": 4.5
-  },
-  "jump": {
-    "frames": [
-      "jump"
-    ],
-    "fps": 1
-  },
-  "cheer": {
-    "frames": [
-      "cheer",
-      "stand_smile"
-    ],
-    "fps": 3
-  },
-  "phone": {
-    "frames": [
-      "phone"
-    ],
-    "fps": 1
-  },
-  "crawl": {
-    "frames": [
-      "crawl"
-    ],
-    "fps": 1
-  },
-  "carry": {
-    "frames": [
-      "carry_box"
-    ],
-    "fps": 1
-  },
-  "throw": {
-    "frames": [
-      "throw_b",
-      "throw_a"
-    ],
-    "fps": 3,
-    "loop": false
-  },
-  "crawl_side": {
-    "frames": [
-      "crawl_a",
-      "crawl_b"
-    ],
-    "fps": 4
-  },
-  "crawl_slow": {
-    "frames": [
-      "crawl_c",
-      "crawl_d"
-    ],
-    "fps": 3
-  },
-  "carry_side": {
-    "frames": [
-      "carry_side"
-    ],
-    "fps": 1,
-    "bob": 0.035,
-    "bobHz": 9
-  },
-  "carry_down": {
-    "frames": [
-      "carry_front",
-      "carry_front2"
-    ],
-    "fps": 4,
-    "bob": 0.03,
-    "bobHz": 9
-  },
-  "sleep_pillow": {
-    "frames": [
-      "sleep_pillow"
-    ],
-    "fps": 1,
-    "bob": 0.006,
-    "bobHz": 1.6
-  },
-  "sleep_curl": {
-    "frames": [
-      "sleep_curl",
-      "sleep_0"
-    ],
-    "fps": 0.7
-  },
-  "sit_f": {
-    "frames": [
-      "sit_cross2"
-    ],
-    "fps": 1
-  },
-  "sit_g": {
-    "frames": [
-      "sit_confide"
-    ],
-    "fps": 1
-  },
-  "laptop": {
-    "frames": [
-      "laptop"
-    ],
-    "fps": 1
-  },
-  "guitar": {
-    "frames": [
-      "guitar_a",
-      "guitar_b"
-    ],
-    "fps": 2.6
-  },
-  "scout": {
-    "frames": [
-      "scout"
-    ],
-    "fps": 1
-  },
-  "map": {
-    "frames": [
-      "map"
-    ],
-    "fps": 1
-  },
-  "books": {
-    "frames": [
-      "books"
-    ],
-    "fps": 1
-  },
-  "sword": {
-    "frames": [
-      "sword"
-    ],
-    "fps": 1,
-    "bob": 0.02,
-    "bobHz": 5
-  },
-  "yell": {
-    "frames": [
-      "yell",
-      "stand_smile"
-    ],
-    "fps": 3
-  },
-  "dog": {
-    "frames": [
-      "dog"
-    ],
-    "fps": 1,
-    "bob": 0.05,
-    "bobHz": 11
-  },
-  "push_box": {
-    "frames": [
-      "push_box"
-    ],
-    "fps": 1,
-    "bob": 0.03,
-    "bobHz": 6
-  },
-  "crouch": {
-    "frames": [
-      "crouch"
-    ],
-    "fps": 1
-  },
-  "point": {
-    "frames": [
-      "throw_b"
-    ],
-    "fps": 1
-  },
-  "peek": {
-    "frames": [
-      "peek"
-    ],
-    "fps": 1
-  },
-  "push_gray": {
-    "frames": [
-      "push_gray"
-    ],
-    "fps": 1,
-    "bob": 0.03,
-    "bobHz": 6
-  },
-  "cos_blue": {
-    "frames": [
-      "cos_blue"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_jacket": {
-    "frames": [
-      "cos_jacket"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_green": {
-    "frames": [
-      "cos_green"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_suit": {
-    "frames": [
-      "cos_suit"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_armor": {
-    "frames": [
-      "cos_armor"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_knight": {
-    "frames": [
-      "cos_knight"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_ninja": {
-    "frames": [
-      "cos_ninja"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_rogue": {
-    "frames": [
-      "cos_rogue"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_cyber": {
-    "frames": [
-      "cos_cyber"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_wizard": {
-    "frames": [
-      "cos_wizard"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_robot": {
-    "frames": [
-      "cos_robot"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  },
-  "cos_astro": {
-    "frames": [
-      "cos_astro"
-    ],
-    "fps": 1,
-    "bob": 0.04,
-    "bobHz": 7
-  }
+ "run_side": {
+  "frames": [
+   "a04",
+   "a03",
+   "a00",
+   "a07",
+   "a05",
+   "a09",
+   "a01",
+   "a03"
+  ],
+  "fps": 13,
+  "stride": 1.9,
+  "bob": 0.02
+ },
+ "run_fast": {
+  "frames": [
+   "b26",
+   "b19",
+   "b12",
+   "b22",
+   "b14",
+   "b10",
+   "b15",
+   "b17"
+  ],
+  "fps": 15,
+  "stride": 2.2,
+  "bob": 0.022
+ },
+ "run_diag": {
+  "frames": [
+   "a19",
+   "a20",
+   "a18",
+   "b19",
+   "b21"
+  ],
+  "fps": 12,
+  "stride": 1.8,
+  "bob": 0.02
+ },
+ "run_down": {
+  "frames": [
+   "a18",
+   "b18",
+   "a19",
+   "b21",
+   "a20",
+   "b19"
+  ],
+  "fps": 12,
+  "stride": 1.8,
+  "bob": 0.02
+ },
+ "run_up": {
+  "frames": [
+   "a25",
+   "a24",
+   "a26",
+   "a24"
+  ],
+  "fps": 12,
+  "stride": 1.6,
+  "bob": 0.02
+ },
+ "tired": {
+  "frames": [
+   "a10",
+   "b24"
+  ],
+  "fps": 0.7,
+  "bob": 0.012,
+  "bobHz": 2.2
+ },
+ "skid": {
+  "frames": [
+   "a17"
+  ],
+  "fps": 1
+ },
+ "skid_back": {
+  "frames": [
+   "a27"
+  ],
+  "fps": 1
+ },
+ "tiptoe": {
+  "frames": [
+   "b02"
+  ],
+  "fps": 1,
+  "bob": 0.015,
+  "bobHz": 3
+ },
+ "creep": {
+  "frames": [
+   "b00",
+   "b05"
+  ],
+  "fps": 3,
+  "bob": 0.01,
+  "bobHz": 3
+ },
+ "peek": {
+  "frames": [
+   "b01"
+  ],
+  "fps": 1
+ },
+ "scout": {
+  "frames": [
+   "b03"
+  ],
+  "fps": 1
+ },
+ "binoc": {
+  "frames": [
+   "b11"
+  ],
+  "fps": 1
+ },
+ "kneel": {
+  "frames": [
+   "b04"
+  ],
+  "fps": 1
+ },
+ "crouch": {
+  "frames": [
+   "b04"
+  ],
+  "fps": 1
+ },
+ "point": {
+  "frames": [
+   "b07"
+  ],
+  "fps": 1
+ },
+ "point_b": {
+  "frames": [
+   "b07",
+   "b06"
+  ],
+  "fps": 2.2
+ },
+ "wave": {
+  "frames": [
+   "b09",
+   "b20"
+  ],
+  "fps": 3
+ },
+ "cheer": {
+  "frames": [
+   "d13",
+   "d24"
+  ],
+  "fps": 3,
+  "bob": 0.05,
+  "bobHz": 7
+ },
+ "cheer_b": {
+  "frames": [
+   "d28",
+   "d18"
+  ],
+  "fps": 3,
+  "bob": 0.03,
+  "bobHz": 6
+ },
+ "yell": {
+  "frames": [
+   "d13",
+   "d24",
+   "d12"
+  ],
+  "fps": 5,
+  "bob": 0.05,
+  "bobHz": 8
+ },
+ "map": {
+  "frames": [
+   "b16"
+  ],
+  "fps": 1
+ },
+ "dance_c0": {
+  "frames": [
+   "c00",
+   "c01",
+   "c02",
+   "c03",
+   "c04",
+   "c05"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_c1": {
+  "frames": [
+   "c06",
+   "c07",
+   "c08",
+   "c09",
+   "c10",
+   "c11"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_c2": {
+  "frames": [
+   "c12",
+   "c13",
+   "c14",
+   "c15",
+   "c16",
+   "c17"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_c3": {
+  "frames": [
+   "c18",
+   "c19",
+   "c20",
+   "c21",
+   "c22",
+   "c23"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_c4": {
+  "frames": [
+   "c24",
+   "c25",
+   "c26",
+   "c27",
+   "c28",
+   "c29"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_d0": {
+  "frames": [
+   "d00",
+   "d01",
+   "d02",
+   "d03",
+   "d04",
+   "d05"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_d1": {
+  "frames": [
+   "d06",
+   "d07",
+   "d08",
+   "d09",
+   "d10",
+   "d11"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_d2": {
+  "frames": [
+   "d12",
+   "d13",
+   "d14",
+   "d15",
+   "d16",
+   "d17"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_d3": {
+  "frames": [
+   "d18",
+   "d19",
+   "d20",
+   "d21",
+   "d22",
+   "d23"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "dance_d4": {
+  "frames": [
+   "d24",
+   "d25",
+   "d26",
+   "d27",
+   "d28",
+   "d29"
+  ],
+  "fps": 4.2,
+  "bob": 0.035,
+  "bobHz": 7
+ },
+ "sleep": {
+  "frames": [
+   "e01",
+   "e02"
+  ],
+  "fps": 0.7,
+  "bob": 0.01,
+  "bobHz": 1.3
+ },
+ "sleep_pillow": {
+  "frames": [
+   "e09",
+   "e08"
+  ],
+  "fps": 0.5,
+  "bob": 0.01,
+  "bobHz": 1.5
+ },
+ "sleep_back": {
+  "frames": [
+   "e06",
+   "e11"
+  ],
+  "fps": 0.6,
+  "bob": 0.01,
+  "bobHz": 1.3
+ },
+ "sleep_star": {
+  "frames": [
+   "e07",
+   "e26"
+  ],
+  "fps": 0.5,
+  "bob": 0.012,
+  "bobHz": 1.2
+ },
+ "sleep_belly": {
+  "frames": [
+   "e12",
+   "e13",
+   "e14"
+  ],
+  "fps": 0.5,
+  "bob": 0.01,
+  "bobHz": 1.3
+ },
+ "sleep_curl": {
+  "frames": [
+   "e04",
+   "e23"
+  ],
+  "fps": 0.6,
+  "bob": 0.01,
+  "bobHz": 1.3
+ },
+ "sleep_bag": {
+  "frames": [
+   "e22"
+  ],
+  "fps": 1,
+  "bob": 0.01,
+  "bobHz": 1.4
+ },
+ "sleep_side": {
+  "frames": [
+   "e16",
+   "e28",
+   "e17"
+  ],
+  "fps": 0.6,
+  "bob": 0.01,
+  "bobHz": 1.3
+ },
+ "sleep_drool": {
+  "frames": [
+   "e25",
+   "e24"
+  ],
+  "fps": 0.4,
+  "bob": 0.01,
+  "bobHz": 1.2
+ },
+ "sleep_rock": {
+  "frames": [
+   "e19"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.2
+ },
+ "sit_sleepy": {
+  "frames": [
+   "e20",
+   "e18"
+  ],
+  "fps": 0.4
+ },
+ "sit_sleepy2": {
+  "frames": [
+   "e03"
+  ],
+  "fps": 1,
+  "bob": 0.01,
+  "bobHz": 9
+ },
+ "lie": {
+  "frames": [
+   "e06",
+   "e11"
+  ],
+  "fps": 0.3,
+  "bob": 0.006,
+  "bobHz": 1.3
+ },
+ "belly": {
+  "frames": [
+   "e12",
+   "e15"
+  ],
+  "fps": 0.3,
+  "bob": 0.006,
+  "bobHz": 1.3
+ },
+ "think_stool": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.004,
+  "bobHz": 1.2
+ },
+ "think_a": {
+  "frames": [
+   "f01",
+   "f02"
+  ],
+  "fps": 0.35
+ },
+ "think_walk": {
+  "frames": [
+   "f03"
+  ],
+  "fps": 1
+ },
+ "idea": {
+  "frames": [
+   "f04"
+  ],
+  "fps": 1
+ },
+ "scratch": {
+  "frames": [
+   "f05"
+  ],
+  "fps": 1
+ },
+ "desk_write": {
+  "frames": [
+   "f06"
+  ],
+  "fps": 1
+ },
+ "notepad": {
+  "frames": [
+   "f07"
+  ],
+  "fps": 1
+ },
+ "headhands": {
+  "frames": [
+   "f08"
+  ],
+  "fps": 1
+ },
+ "idea_finger": {
+  "frames": [
+   "f09"
+  ],
+  "fps": 1
+ },
+ "squat_poke": {
+  "frames": [
+   "f10"
+  ],
+  "fps": 1
+ },
+ "lean_wall": {
+  "frames": [
+   "f11"
+  ],
+  "fps": 1
+ },
+ "laptop": {
+  "frames": [
+   "f14",
+   "f18",
+   "f13"
+  ],
+  "fps": 0.45
+ },
+ "laptop_sit": {
+  "frames": [
+   "f19",
+   "f15"
+  ],
+  "fps": 0.4
+ },
+ "laptop_desk": {
+  "frames": [
+   "f20",
+   "f17",
+   "f21"
+  ],
+  "fps": 0.5
+ },
+ "laptop_lie": {
+  "frames": [
+   "f22",
+   "f23"
+  ],
+  "fps": 0.5
+ },
+ "laptop_stress": {
+  "frames": [
+   "f24"
+  ],
+  "fps": 1,
+  "bob": 0.01,
+  "bobHz": 8
+ },
+ "laptop_win": {
+  "frames": [
+   "f25"
+  ],
+  "fps": 1,
+  "bob": 0.04,
+  "bobHz": 7
+ },
+ "laptop_stretch": {
+  "frames": [
+   "f26"
+  ],
+  "fps": 1
+ },
+ "laptop_confuse": {
+  "frames": [
+   "f28"
+  ],
+  "fps": 1
+ },
+ "laptop_walk": {
+  "frames": [
+   "f27",
+   "f12"
+  ],
+  "fps": 3,
+  "stride": 1.0,
+  "bob": 0.012
+ },
+ "laptop_float": {
+  "frames": [
+   "g01",
+   "g02",
+   "g04",
+   "g07",
+   "g09",
+   "g11",
+   "g13",
+   "g15"
+  ],
+  "fps": 2.2,
+  "bob": 0.045,
+  "bobHz": 3
+ },
+ "laptop_hop": {
+  "frames": [
+   "g03",
+   "g05",
+   "g14",
+   "g16",
+   "g18",
+   "g20",
+   "g21",
+   "g23"
+  ],
+  "fps": 2.6,
+  "bob": 0.04,
+  "bobHz": 3.5
+ },
+ "idle": {
+  "frames": [
+   "d09"
+  ],
+  "fps": 1,
+  "bob": 0.012,
+  "bobHz": 1.7
+ },
+ "look": {
+  "frames": [
+   "b03"
+  ],
+  "fps": 1,
+  "bob": 0.01,
+  "bobHz": 1.7
+ },
+ "turn_back": {
+  "frames": [
+   "a24"
+  ],
+  "fps": 1
+ },
+ "walk_side": {
+  "frames": [
+   "a02",
+   "a00",
+   "a09",
+   "a03",
+   "a07",
+   "a01",
+   "a15",
+   "a05"
+  ],
+  "fps": 8,
+  "stride": 1.25,
+  "bob": 0.012
+ },
+ "walk_down": {
+  "frames": [
+   "a18",
+   "b18",
+   "a19",
+   "b21",
+   "a20",
+   "b19"
+  ],
+  "fps": 8,
+  "stride": 1.3,
+  "bob": 0.016
+ },
+ "walk_up": {
+  "frames": [
+   "a25",
+   "a24",
+   "a26",
+   "a24"
+  ],
+  "fps": 8,
+  "stride": 1.2,
+  "bob": 0.016
+ },
+ "climb": {
+  "frames": [
+   "a25",
+   "a26",
+   "a24",
+   "a26"
+  ],
+  "fps": 6
+ },
+ "jump": {
+  "frames": [
+   "d13"
+  ],
+  "fps": 1
+ },
+ "throw": {
+  "frames": [
+   "b06",
+   "b07"
+  ],
+  "fps": 2.2
+ },
+ "phone": {
+  "frames": [
+   "f07"
+  ],
+  "fps": 1
+ },
+ "tablet": {
+  "frames": [
+   "f13",
+   "f14"
+  ],
+  "fps": 0.5
+ },
+ "crawl": {
+  "frames": [
+   "b05",
+   "b00"
+  ],
+  "fps": 3,
+  "bob": 0.01
+ },
+ "crawl_side": {
+  "frames": [
+   "b05",
+   "b00",
+   "b02"
+  ],
+  "fps": 4,
+  "stride": 0.9,
+  "bob": 0.01
+ },
+ "crawl_slow": {
+  "frames": [
+   "b02",
+   "b00"
+  ],
+  "fps": 3,
+  "stride": 0.9,
+  "bob": 0.01
+ },
+ "carry": {
+  "frames": [
+   "f27",
+   "f12"
+  ],
+  "fps": 4,
+  "stride": 1.0,
+  "bob": 0.012
+ },
+ "carry_side": {
+  "frames": [
+   "f27",
+   "f12"
+  ],
+  "fps": 4,
+  "stride": 1.0,
+  "bob": 0.012
+ },
+ "carry_down": {
+  "frames": [
+   "f12",
+   "f27"
+  ],
+  "fps": 4,
+  "stride": 1.0,
+  "bob": 0.012
+ },
+ "push_box": {
+  "frames": [
+   "b00",
+   "b05"
+  ],
+  "fps": 3,
+  "stride": 0.9,
+  "bob": 0.01
+ },
+ "push_gray": {
+  "frames": [
+   "b00",
+   "b05"
+  ],
+  "fps": 3,
+  "stride": 0.9,
+  "bob": 0.01
+ },
+ "sit_a": {
+  "frames": [
+   "f04"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_b": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_c": {
+  "frames": [
+   "e18"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_d": {
+  "frames": [
+   "f04"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_e": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_f": {
+  "frames": [
+   "f04"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_g": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_h": {
+  "frames": [
+   "f04"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_i": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_j": {
+  "frames": [
+   "f04"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_k": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_l": {
+  "frames": [
+   "f04"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_side": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_angry": {
+  "frames": [
+   "f08"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_alert": {
+  "frames": [
+   "f00"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_back": {
+  "frames": [
+   "e19"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_knees": {
+  "frames": [
+   "e20"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_rest": {
+  "frames": [
+   "e19"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "sit_drowse": {
+  "frames": [
+   "e18"
+  ],
+  "fps": 1,
+  "bob": 0.008,
+  "bobHz": 1.5
+ },
+ "hunch": {
+  "frames": [
+   "a10"
+  ],
+  "fps": 1
+ },
+ "chill": {
+  "frames": [
+   "f11"
+  ],
+  "fps": 1
+ },
+ "dog": {
+  "frames": [
+   "dog"
+  ],
+  "fps": 1,
+  "bob": 0.05,
+  "bobHz": 11
+ }
 }
