@@ -6,11 +6,11 @@ an = {}
 def f(pre, *ids): return [f'{pre}{i:02d}' for i in ids]
 A = {}
 # ---- running (sheet14 = a, sheet15 = b): the stride is distance-synced like the walk cycles
-A['run_side'] = dict(frames=f('a',4,3,0,7,5,9,1,3), fps=13, stride=1.9, bob=0.02)
-A['run_fast'] = dict(frames=f('b',26,19,12,22,14,10,15,17), fps=15, stride=2.2, bob=0.022)
-A['run_diag'] = dict(frames=f('a', 19, 20, 18) + f('b', 19, 21), fps=12, stride=1.8, bob=0.02)
-A['run_down'] = dict(frames=f('a', 18) + f('b', 18) + f('a', 19) + f('b', 21) + f('a', 20) + f('b', 19), fps=12, stride=1.8, bob=0.02)
-A['run_up'] = dict(frames=f('a', 25, 24, 26, 24), fps=12, stride=1.6, bob=0.02)
+A['run_side'] = dict(frames=f('i',0,1,3,4)+f('j',5,4,1)+f('i',1), fps=13, stride=1.9, bob=0.016)
+A['run_fast'] = dict(frames=f('j',0,2,3,5,1,4), fps=15, stride=2.2, bob=0.018)
+A['run_diag'] = dict(frames=f('j',18,19)+f('m',13,14)+f('j',21)+f('i',24), fps=12, stride=1.8, bob=0.02)
+A['run_down'] = dict(frames=f('m',19,20,18,17), fps=12, stride=1.8, bob=0.018)
+A['run_up'] = dict(frames=f('m',0,1,7,1), fps=11, stride=1.6, bob=0.018)
 # ---- poses built from single frames
 A['tired'] = dict(frames=f('a', 10) + f('b', 24), fps=0.7, bob=0.012, bobHz=2.2)
 A['skid'] = dict(frames=f('a', 17), fps=1)
@@ -22,8 +22,21 @@ A['scout'] = dict(frames=f('b', 3), fps=1)
 A['binoc'] = dict(frames=f('b', 11), fps=1)
 A['kneel'] = dict(frames=f('b', 4), fps=1)
 A['crouch'] = dict(frames=f('b', 4), fps=1)
-A['point'] = dict(frames=f('b', 7), fps=1)
-A['point_b'] = dict(frames=f('b', 7, 6), fps=2.2)
+A['point'] = dict(frames=f('k', 0), fps=1)
+A['point_b'] = dict(frames=f('k', 0, 6), fps=1.6)
+for n, fr in dict(pt_up=(2,), pt_up2=(6,), pt_down=(9,), pt_yell=(17,), pt_walk=(19,), pt_run=(20,21), pt_kneel=(23,), pt_hip=(29,),
+                  pt_two=(12,), pt_cheer=(18,), pt_you=(8,), pt_peace=(15,), pt_thumb=(16,)).items():
+    A[n] = dict(frames=f('k', *fr), fps=4, bob=0.01, bobHz=1.7)
+for n, fr in dict(cf_a=(0,), cf_b=(1,), cf_c=(3,), cf_d=(5,), cf_e=(28,), cf_f=(6,), cf_g=(9,), cf_h=(7,), cf_i=(21,), cf_j=(25,),
+                  cf_k=(18,), cf_l=(22,), cf_m=(12,), cf_n=(8,), cf_o=(10,), cf_p=(17,)).items():
+    A[n] = dict(frames=f('l', *fr), fps=1, bob=0.01, bobHz=1.5)
+for n, fr in dict(sh_a=(2,), sh_b=(4,), sh_c=(24,), sh_d=(27,)).items():
+    A[n] = dict(frames=f('l', *fr), fps=1, bob=0.01, bobHz=1.5)
+A['cf_map'] = dict(frames=f('l', 13, 14), fps=1.1, bob=0.008)
+A['cf_walk'] = dict(frames=f('l', 15, 16), fps=3.5, stride=1.0, bob=0.012)
+A['cf_panic'] = dict(frames=f('l', 11), fps=1, bob=0.02, bobHz=6)
+A['cf_stumble'] = dict(frames=f('l', 20, 23), fps=3, bob=0.01)
+A['cf_slouch'] = dict(frames=f('l', 26), fps=1, bob=0.012, bobHz=1.2)
 A['wave'] = dict(frames=f('b', 9, 20), fps=3)
 A['cheer'] = dict(frames=f('d', 13, 24), fps=3, bob=0.05, bobHz=7)
 A['cheer_b'] = dict(frames=f('d', 28, 18), fps=3, bob=0.03, bobHz=6)

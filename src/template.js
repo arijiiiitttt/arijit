@@ -76,7 +76,7 @@
     laptophop:    { anim: 'laptop_hop', dur: [3, 5], sayList: ['yay', 'ship it!'], sayEvery: 1.8, w: { g: 0.02, p: 0.02 } },
     think:        { then: ['idea', 'scratchhead', 'hmm'], anims: ['think_a', 'think_stool', 'idea_finger'], dur: [4, 7], say: 'hmm…', w: { g: 0.06, p: 0.06 } },
     idea:         { anim: 'idea', dur: [1.8, 1.8], say: 'idea!' },
-    scratchhead:  { anim: 'scratch', dur: [2.2, 2.2], say: '?' },
+    scratchhead:  { anims: ['cf_a', 'cf_b', 'cf_c', 'cf_d'], dur: [2.2, 2.2], say: '?' },
     hmm:          { anim: 'think_a', dur: [2, 2], say: '…' },
     notes:        { anim: 'notepad', dur: [4, 7], say: '✎', w: { g: 0.04, p: 0.04 } },
     stress:       { anim: 'headhands', dur: [2.5, 3.5], say: 'argh…', w: { g: 0.02, p: 0.03 } },
@@ -91,7 +91,14 @@
     sad:     { anim: 'sit_c', dur: [2.6, 2.6], face: 'face_sad' },
     angry:   { anim: 'sit_angry', dur: [1.6, 1.6], face: 'face_angry' },
     laugh:   { anim: 'cheer', dur: [1.4, 1.4], face: 'face_laugh' },
-    point:   { anim: 'point', dur: [1.3, 1.3], say: '!' },
+    point:   { anim: 'point', anims: ['point', 'pt_up', 'pt_up2', 'pt_down', 'pt_yell', 'pt_walk', 'pt_two', 'pt_cheer', 'pt_hip', 'pt_kneel'], dur: [1.3, 1.3], say: '!' },
+    showoff: { anims: ['pt_run', 'pt_cheer', 'pt_peace', 'pt_thumb', 'pt_you'], dur: [1.6, 2.4], sayList: ['you!', 'nice!', 'there!'], sayEvery: 1.3, w: { g: 0.03, p: 0.03 } },
+    confused: { then: ['scratchhead', 'shrug', 'hmm'], anims: ['cf_a', 'cf_f', 'cf_g', 'cf_h', 'cf_i', 'cf_j', 'cf_k', 'cf_l', 'cf_m', 'cf_n', 'cf_o', 'cf_p', 'cf_e'], dur: [2.6, 4.2], sayList: ['?', 'huh?', 'hmm…'], sayEvery: 1.8, w: { g: 0.05, p: 0.05 } },
+    shrug:   { anims: ['sh_a', 'sh_b', 'sh_c', 'sh_d'], dur: [1.8, 2.4], sayList: ['idk', '¯\\_(ツ)_/¯', 'who knows'], sayEvery: 2, w: { g: 0.03, p: 0.03 } },
+    lost:    { then: 'shrug', anim: 'cf_map', dur: [4, 6], say: 'where…?', w: { g: 0.03, p: 0.03 } },
+    panic:   { anim: 'cf_panic', dur: [1.6, 2.2], sayList: ['aaah!', 'no no no'], sayEvery: 1, w: { g: 0.015, p: 0.02 } },
+    stumble: { then: 'confused', anim: 'cf_stumble', dur: [1.4, 1.8], say: '!?', w: { g: 0.02, p: 0 } },
+    slouch:  { anim: 'cf_slouch', dur: [2.5, 3.5], say: 'sigh…', w: { g: 0.02, p: 0.02 } },
     peek:    { anim: 'peek', dur: [3, 5], w: { g: 0.03, p: 0 } },
     tablet:  { then: 'cheer2', anim: 'tablet', dur: [5, 8], say: '…', w: { g: 0.05, p: 0.05 } },
     tiptoe:  { anim: 'tiptoe', dur: [3, 5], say: 'shh', w: { g: 0.04, p: 0.03 } },
@@ -112,7 +119,7 @@
     sitback: { anim: 'sit_back', dur: [7, 13], w: { g: 0.02, p: 0.07 } },
     lie:     { anim: 'lie', dur: [6, 10], w: { g: 0.03, p: 0 }, minQuiet: 5 },
     belly:   { anim: 'belly', dur: [4, 7], say: '…', w: { g: 0.02, p: 0 } },
-    lookthere: { anim: 'point_b', dur: [1.6, 1.6], say: 'look!', w: { g: 0.03, p: 0.03 } },
+    lookthere: { anims: ['pt_up', 'pt_up2', 'pt_run', 'pt_walk', 'point'], dur: [1.6, 1.6], say: 'look!', w: { g: 0.03, p: 0.03 } },
     knees:   { anim: 'sit_knees', dur: [6, 11], w: { g: 0.03, p: 0.04 }, minQuiet: 4 },
     rest:    { anim: 'sit_rest', dur: [7, 12], w: { g: 0.03, p: 0.05 }, minQuiet: 4 },
     drowse:  { anim: 'sit_drowse', dur: [5, 9], say: 'zzz…', w: { g: 0.02, p: 0.03 }, minQuiet: 8 },
@@ -226,7 +233,7 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
 
   // t = seconds in this animation, w = distance walked (px) in it. Locomotion anims have a `stride` (in body heights per
   // full cycle) so the legs always match the ground speed; others are time based.
-  var RUNG = [['b09', 'hi!'], ['b20', 'hey!'], ['b07', 'over there!'], ['b06', 'wait!'], ['b11', '?'], ['b16', 'this way?'], ['a21', 'wheee'], ['a22', 'yay!'], ['a23', 'eek!'], ['b28', '!!'], ['b12', 'hehe'], ['b13', 'grr'], ['b23', 'late late late'], ['a11', 'got it']];
+  var RUNG = [['b09', 'hi!'], ['b20', 'hey!'], ['b07', 'over there!'], ['b06', 'wait!'], ['b11', '?'], ['b16', 'this way?'], ['a21', 'wheee'], ['a22', 'yay!'], ['a23', 'eek!'], ['b28', '!!'], ['b12', 'hehe'], ['b13', 'grr'], ['b23', 'late late late'], ['a11', 'got it'], ['i14', 'hi!'], ['j29', 'woo!'], ['i23', 'catch!'], ['j27', 'yay!'], ['i17', 'aaah!'], ['j25', 'eek!'], ['m29', 'haha'], ['m28', 'raaah'], ['m26', 'whoa'], ['m25', 'hmph'], ['m24', 'hehe'], ['k19', 'this way!'], ['k20', 'look!']];
   function frameNameOf(animName, t, w) {
     if (P.runG && clock() < P.runG.until && (animName === 'run_side' || animName === 'run_fast' || animName === 'run_diag') && ATLAS.frames[P.runG.f]) return P.runG.f;
     var a = ANIMS[animName] || ANIMS.idle, names = a.frames, n = names.length, i;
@@ -375,6 +382,16 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     face_confused: ['E5 D5 E5 C5', 0.1, 'sine', 0.035], face_think2: ['C5 D5 -', 0.14, 'sine', 0.035],
     face_scared2: ['E4 Eb4 D4 Db4', 0.09, 'sine', 0.04], face_sad2: ['A4 G4 E4', 0.2, 'sine', 0.04], thanks: ['C5 G5 C6', 0.09, 'triangle', 0.05],
     remark:  ['A5 E6', 0.07, 'square', 0.02], ponder: ['E5 G5', 0.09, 'sine', 0.03],
+    showoff: ['C5 E5 G5 E5 G5', 0.07, 'triangle', 0.045], confused: ['E5 D5 E5 C5', 0.11, 'sine', 0.035], shrug: ['G4 E4 G4 D4', 0.1, 'triangle', 0.035],
+    lost:    ['A4 B4 A4 G4 -', 0.13, 'triangle', 0.035], panic: ['C6 B5 C6 B5 C6', 0.05, 'square', 0.025], stumble: ['G5 E5 C5 G4', 0.06, 'square', 0.03],
+    slouch:  ['E4 D4 C4', 0.2, 'sine', 0.035], scratchhead: ['E5 D5 E5', 0.09, 'sine', 0.03], hmm: ['C5 D5 -', 0.14, 'sine', 0.03],
+    think:   ['C5 E5 D5 -', 0.13, 'sine', 0.035], idea: ['C5 G5 C6 E6', 0.06, 'triangle', 0.05], notes: ['E5 G5 E5', 0.12, 'sine', 0.025],
+    stress:  ['E4 Eb4 D4 Db4', 0.09, 'sawtooth', 0.025], wallLean: ['C4 E4', 0.25, 'sine', 0.025], poke: ['D5 F5', 0.1, 'sine', 0.03],
+    knees:   ['G4 E4', 0.2, 'sine', 0.025], rest: ['C4 G4', 0.22, 'sine', 0.025], drowse: ['E4 D4 C4', 0.3, 'sine', 0.02],
+    creep:   ['C4 - D4 - E4 -', 0.12, 'triangle', 0.03], binoc: ['C5 E5 G5', 0.1, 'triangle', 0.035], wave: ['G5 C6 E6', 0.07, 'triangle', 0.05],
+    skid:    ['G5 C5 G4', 0.05, 'sawtooth', 0.025], laptopwin: ['C5 E5 G5 C6', 0.07, 'triangle', 0.05], laptopstress: ['E4 D4 Db4', 0.1, 'square', 0.02],
+    stretchlap: ['C4 E4 G4', 0.2, 'sine', 0.03], laptoplie: ['G4 E4', 0.22, 'sine', 0.025], floatcode: ['C6 E6 G6 E6', 0.07, 'square', 0.012],
+    laptophop: ['C5 G5 C6 G5 E6', 0.06, 'triangle', 0.045], hello: ['G5 C6', 0.09, 'triangle', 0.05], run: ['C5 G5', 0.05, 'triangle', 0.03],
     ok:      ['C5 E5 G5 C6', 0.08, 'triangle', 0.05],   err:     ['E4 Eb4', 0.12, 'square', 0.03]
   };
   var lastJing = 0;
@@ -437,7 +454,7 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     var canRun = allowRun && !P.carry && !P.sneak && !P.push;
     if (P.running && P.dir === 'side' && clock() > (P.runGNext || 0) && P.vel > CFG.size * 2.5) {     // a little gesture while running
       P.runGNext = clock() + rnd(5, 11);
-      if (Math.random() < 0.55) { var rg = pick(RUNG); P.runG = { f: rg[0], until: clock() + rnd(0.7, 1.1) }; if (Math.random() < 0.5) say(rg[1], 1); }
+      if (Math.random() < 0.55) { var rg = pick(RUNG); P.runG = { f: rg[0], until: clock() + rnd(0.7, 1.1) }; jingle('run'); if (Math.random() < 0.5) say(rg[1], 1); }
     }
     if (canRun) {
       if (!P.running && d > CFG.size * 2.8) P.running = true;

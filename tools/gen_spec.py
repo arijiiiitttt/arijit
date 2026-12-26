@@ -4,8 +4,8 @@
    f = sheet19 (think/laptop), g = sheet20 (laptop hops), h = sheet21 (faces)."""
 import json, os
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-NEW = {'sheet14': 'a', 'sheet15': 'b', 'sheet16': 'c', 'sheet17': 'd', 'sheet18': 'e', 'sheet19': 'f', 'sheet20': 'g', 'sheet21': 'h'}
-SKIP = {('sheet15', 29), ('sheet21', 29)}          # AI sparkle mark drawn on these two
+NEW = {'sheet14': 'a', 'sheet15': 'b', 'sheet16': 'c', 'sheet17': 'd', 'sheet18': 'e', 'sheet19': 'f', 'sheet20': 'g', 'sheet21': 'h', 'sheet22': 'i', 'sheet23': 'j', 'sheet24': 'k', 'sheet25': 'l', 'sheet26': 'm'}
+SKIP = {('sheet15', 29), ('sheet21', 29), ('sheet25', 19), ('sheet25', 29)}   # sparkle marks / merged double frame          # AI sparkle mark drawn on these two
 BODY = 0.97                                        # one pixel size for every sheet: standing figure ~132px -> 128
 FACE_H = 54
 spec = {}
@@ -23,6 +23,6 @@ FACES_H = {'face_happy': 0, 'face_laugh': 1, 'face_wink': 2, 'face_calm': 3, 'fa
            'face_grimace': 21, 'face_scared2': 22, 'face_bored': 23, 'face_smug': 24, 'face_worried': 25, 'face_stars': 26, 'face_sob2': 27,
            'face_sick': 28, 'face_think': 14, 'face_confused': 25, 'face_tongue': 20}
 for n, i in FACES_H.items(): spec[n] = dict(spec[f'h{i:02d}'])
-spec['dog'] = dict(sheet='sheet10', idx=17, flip=0, scale=2.7857)     # the dog still comes from the small sheet10 (cut with tools/segment.py sheets/sheet10.png)
+spec['dog'] = dict(sheet='sheet10', idx=17, flip=0, scale=1.95)     # the dog still comes from the small sheet10 (cut with tools/segment.py sheets/sheet10.png)
 json.dump(dict(target_h=128, frames=spec), open('atlas.json', 'w'), indent=1)
 print(len(spec), 'frames mapped')
