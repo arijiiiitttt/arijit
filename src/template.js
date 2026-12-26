@@ -95,6 +95,17 @@
     waithip: { anims: ['wt_hip', 'wt_hip2'], dur: [3, 6], sayList: ['…', 'hmm', '*waits*'], sayEvery: 4, w: { g: 0.08, p: 0.08 }, minQuiet: 3 },
     waitcross: { anim: 'wt_cross', dur: [3, 6], sayList: ['…', 'still here', 'tap tap'], sayEvery: 4, w: { g: 0.07, p: 0.07 }, minQuiet: 4 },
     waitlook: { anims: ['wt_a', 'wt_b', 'wt_c'], dur: [3, 6], w: { g: 0.07, p: 0.07 }, minQuiet: 2 },
+    scared:  { anim: 'scared', dur: [1.2, 1.8], sayList: ['aaah!', 'eek!'], sayEvery: 0.8, w: { g: 0.015, p: 0.015 } },
+    joy:     { anims: ['joy', 'joy_b'], dur: [1.4, 2.2], sayList: ['weee!', 'yay yay!', 'woohoo!'], sayEvery: 1, w: { g: 0.04, p: 0.03 } },
+    reach:   { anims: ['reach', 'reach_b'], dur: [1.2, 1.8], sayList: ['wait for me!', 'come back!'], sayEvery: 1.2, w: { g: 0.02, p: 0 } },
+    surprise: { anim: 'pt_surprise', dur: [1.4, 2], sayList: ['ooh!', 'and you!'], sayEvery: 1, w: { g: 0.03, p: 0.03 } },
+    overthere: { anim: 'pt_scratch', dur: [2, 3], say: 'over there…?', w: { g: 0.03, p: 0.03 } },
+    sulk:    { anim: 'sulk', dur: [2.5, 4], sayList: ['hmph', '…'], sayEvery: 2, w: { g: 0.025, p: 0.03 } },
+    thumbs:  { anim: 'thumb', dur: [1.4, 2], sayList: ['nice!', 'cool!'], sayEvery: 1, w: { g: 0.04, p: 0.04 } },
+    pack:    { anim: 'pack', dur: [2.5, 4], say: 'ready!', w: { g: 0.025, p: 0.02 } },
+    laptoplift: { anim: 'laptop_lift', dur: [2, 3], sayList: ['got it!', 'look!'], sayEvery: 1.2, w: { g: 0.02, p: 0.02 } },
+    laptophug: { anim: 'laptop_hug', dur: [3, 5], sayList: ['mine!', 'my precious'], sayEvery: 2, w: { g: 0.02, p: 0.02 } },
+    laptopperch: { anim: 'laptop_perch', dur: [5, 9], say: '…', w: { g: 0.03, p: 0.03 } },
     showoff: { anims: ['pt_run', 'pt_cheer', 'pt_peace', 'pt_thumb', 'pt_you'], dur: [1.6, 2.4], sayList: ['you!', 'nice!', 'there!'], sayEvery: 1.3, w: { g: 0.03, p: 0.03 } },
     confused: { then: ['scratchhead', 'shrug', 'hmm'], anims: ['cf_a', 'cf_f', 'cf_g', 'cf_h', 'cf_i', 'cf_j', 'cf_k', 'cf_l', 'cf_m', 'cf_n', 'cf_o', 'cf_p', 'cf_e'], dur: [2.6, 4.2], sayList: ['?', 'huh?', 'hmm…'], sayEvery: 1.8, w: { g: 0.05, p: 0.05 } },
     shrug:   { anims: ['sh_a', 'sh_b', 'sh_c', 'sh_d'], dur: [1.8, 2.4], sayList: ['idk', '¯\\_(ツ)_/¯', 'who knows'], sayEvery: 2, w: { g: 0.03, p: 0.03 } },
@@ -107,8 +118,8 @@
     tiptoe:  { anim: 'tiptoe', dur: [3, 5], say: 'shh', w: { g: 0.04, p: 0.03 } },
     kneel:   { anim: 'kneel', dur: [3, 5], say: 'hm?', w: { g: 0.04, p: 0 } },
     chill:   { anim: 'chill', dur: [6, 11], w: { g: 0.03, p: 0.04 }, minQuiet: 5 },
-    breath:  { anim: 'tired', dur: [1.6, 2.4], sayList: ['phew…', '*pant*'], sayEvery: 1.4 },
-    skid:    { anim: 'skid', dur: [0.5, 0.5], then: 'breath', force: 1 },
+    breath:  { anims: ['tired', 'ex_a', 'ex_b', 'ex_c'], dur: [1.6, 2.4], sayList: ['phew…', '*pant*'], sayEvery: 1.4 },
+    skid:    { anims: ['skid', 'skid_b', 'skid_c', 'skid_d'], dur: [0.5, 0.5], then: 'breath', force: 1 },
     creep:   { anim: 'creep', dur: [3, 5], say: 'shh', w: { g: 0.03, p: 0.02 } },
     binoc:   { then: 'lookthere', anim: 'binoc', dur: [3, 5], say: '?', w: { g: 0.04, p: 0.05 } },
     wave:    { anim: 'wave', dur: [1.3, 1.3], sayList: ['hi!', 'hey!'], sayEvery: 9 },
@@ -146,7 +157,7 @@
   };
   var mouse = { x: 0, y: 0, has: false, lastMove: -99, travel: 0, hover: null, speed: 0 };
 var HID = false, NIGHT = false, pokes = [], tipEl = null, tipTimer = 0, awayAt = 0, scr = { y: 0, t: 0, acc: 0, cool: 0, dy: 0, sv: 0, on: false, sy: 0, st: 0 }, btnEl = null;
-var SLEEPS = ['sleep', 'sleep_pillow', 'sleep_back', 'sleep_star', 'sleep_belly', 'sleep_curl', 'sleep_bag', 'sleep_side', 'sleep_drool', 'sleep_rock'];
+var SLEEPS = ['sleep', 'sleep_pillow', 'sleep_back', 'sleep_star', 'sleep_belly', 'sleep_curl', 'sleep_bag', 'sleep_side', 'sleep_drool', 'sleep_rock', 'sleep_e0', 'sleep_e5', 'sleep_e10', 'sleep_e21', 'sleep_e27', 'sleep_e29'];
 var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_') === 0; });
   var door = null, dog = { on: false, x: 0, y: 0, dir: 1, t: 0, near: false, next: 0 };
   var pebble = null;
@@ -393,6 +404,9 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     stress:  ['E4 Eb4 D4 Db4', 0.09, 'sawtooth', 0.025], wallLean: ['C4 E4', 0.25, 'sine', 0.025], poke: ['D5 F5', 0.1, 'sine', 0.03],
     knees:   ['G4 E4', 0.2, 'sine', 0.025], rest: ['C4 G4', 0.22, 'sine', 0.025], drowse: ['E4 D4 C4', 0.3, 'sine', 0.02],
     creep:   ['C4 - D4 - E4 -', 0.12, 'triangle', 0.03], binoc: ['C5 E5 G5', 0.1, 'triangle', 0.035], wave: ['G5 C6 E6', 0.07, 'triangle', 0.05],
+    scared: ['C6 B5 C6 B5', 0.05, 'square', 0.025], joy: ['C5 E5 G5 C6 G5 C6', 0.06, 'triangle', 0.05], reach: ['G4 C5 E5', 0.08, 'triangle', 0.04],
+    surprise: ['G5 C6', 0.07, 'triangle', 0.045], overthere: ['E5 D5 E5', 0.1, 'sine', 0.03], sulk: ['D4 C4', 0.2, 'sine', 0.03], thumbs: ['C5 G5', 0.07, 'triangle', 0.05],
+    pack: ['C4 E4 G4', 0.1, 'triangle', 0.035], laptoplift: ['C5 E5 G5', 0.08, 'triangle', 0.045], laptophug: ['E4 G4 E4', 0.12, 'sine', 0.03], laptopperch: ['G4 E4 C4', 0.2, 'sine', 0.025],
     skid:    ['G5 C5 G4', 0.05, 'sawtooth', 0.025], laptopwin: ['C5 E5 G5 C6', 0.07, 'triangle', 0.05], laptopstress: ['E4 D4 Db4', 0.1, 'square', 0.02],
     stretchlap: ['C4 E4 G4', 0.2, 'sine', 0.03], laptoplie: ['G4 E4', 0.22, 'sine', 0.025], floatcode: ['C6 E6 G6 E6', 0.07, 'square', 0.012],
     laptophop: ['C5 G5 C6 G5 E6', 0.06, 'triangle', 0.045], hello: ['G5 C6', 0.09, 'triangle', 0.05], run: ['C5 G5', 0.05, 'triangle', 0.03],
@@ -454,7 +468,9 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     var ax = Math.abs(P.hx), ay = Math.abs(P.hy);
     var bias = P.dir === 'side' ? 1.5 : 0.8;
     P.dir = ax * bias > ay ? 'side' : (P.hy > 0 ? 'down' : 'up');
-    if (P.dir === 'side') { if (Math.abs(P.hx) > 0.12) P.face = P.hx >= 0 ? 1 : -1; } else P.face = 1;
+    if (P.dir === 'side') { if (Math.abs(P.hx) > 0.12) P.face = P.hx >= 0 ? 1 : -1; }
+    else if (P.dir === 'up') { if (ax > ay * 0.3) P.face = P.hx >= 0 ? 1 : -1; else if (ax < ay * 0.15) P.face = 1; }
+    else P.face = 1;
     var canRun = allowRun && !P.carry && !P.sneak && !P.push;
     if (P.running && P.dir === 'side' && clock() > (P.runGNext || 0) && P.vel > CFG.size * 2.5) {     // a little gesture while running
       P.runGNext = clock() + rnd(5, 11);
@@ -478,7 +494,7 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     else if (P.sneak) setAnim(P.dir === 'side' ? 'crawl_side' : 'crawl_slow');
     else if (P.push) setAnim(P.pushAnim);
     else {
-      var kind = P.dir === 'side' ? (P.running && P.hy > 0 && ay > ax * 0.45 ? 'diag' : 'side') : P.dir;
+      var kind = P.dir === 'up' ? (ax > ay * 0.3 ? 'updiag' : 'up') : P.dir === 'side' ? (P.hy < 0 && ay > ax * 0.5 ? 'updiag' : 'side') : P.dir;
       setAnim((P.running ? (kind === 'side' && P.vel > CFG.size * 9 && ANIMS.run_fast ? 'run_fast' : 'run_') + (kind === 'side' && P.vel > CFG.size * 9 && ANIMS.run_fast ? '' : kind) : 'walk_' + kind));
     }
     return d - step;
