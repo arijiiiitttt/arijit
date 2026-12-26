@@ -92,6 +92,9 @@
     angry:   { anim: 'sit_angry', dur: [1.6, 1.6], face: 'face_angry' },
     laugh:   { anim: 'cheer', dur: [1.4, 1.4], face: 'face_laugh' },
     point:   { anim: 'point', anims: ['point', 'pt_up', 'pt_up2', 'pt_down', 'pt_yell', 'pt_walk', 'pt_two', 'pt_cheer', 'pt_hip', 'pt_kneel'], dur: [1.3, 1.3], say: '!' },
+    waithip: { anims: ['wt_hip', 'wt_hip2'], dur: [3, 6], sayList: ['…', 'hmm', '*waits*'], sayEvery: 4, w: { g: 0.08, p: 0.08 }, minQuiet: 3 },
+    waitcross: { anim: 'wt_cross', dur: [3, 6], sayList: ['…', 'still here', 'tap tap'], sayEvery: 4, w: { g: 0.07, p: 0.07 }, minQuiet: 4 },
+    waitlook: { anims: ['wt_a', 'wt_b', 'wt_c'], dur: [3, 6], w: { g: 0.07, p: 0.07 }, minQuiet: 2 },
     showoff: { anims: ['pt_run', 'pt_cheer', 'pt_peace', 'pt_thumb', 'pt_you'], dur: [1.6, 2.4], sayList: ['you!', 'nice!', 'there!'], sayEvery: 1.3, w: { g: 0.03, p: 0.03 } },
     confused: { then: ['scratchhead', 'shrug', 'hmm'], anims: ['cf_a', 'cf_f', 'cf_g', 'cf_h', 'cf_i', 'cf_j', 'cf_k', 'cf_l', 'cf_m', 'cf_n', 'cf_o', 'cf_p', 'cf_e'], dur: [2.6, 4.2], sayList: ['?', 'huh?', 'hmm…'], sayEvery: 1.8, w: { g: 0.05, p: 0.05 } },
     shrug:   { anims: ['sh_a', 'sh_b', 'sh_c', 'sh_d'], dur: [1.8, 2.4], sayList: ['idk', '¯\\_(ツ)_/¯', 'who knows'], sayEvery: 2, w: { g: 0.03, p: 0.03 } },
@@ -111,7 +114,7 @@
     wave:    { anim: 'wave', dur: [1.3, 1.3], sayList: ['hi!', 'hey!'], sayEvery: 9 },
     stretch: { anim: 'cheer_b', dur: [1, 1], say: 'mmh…' },
     hello:   { anim: 'cheer_b', dur: [1.3, 1.3], sayList: ['hi!', 'hey!'], sayEvery: 9 },
-    remark:  { anim: 'point_b', dur: [3.6, 3.6] },
+    remark:  { anim: 'point', dur: [3.6, 3.6] },
     ponder:  { anim: 'look', dur: [3.6, 3.6] },
     thanks:  { anim: 'cheer_b', dur: [1.5, 1.5], say: 'thank you!' },
     yawn:    { anim: 'cheer_b', dur: [1.7, 1.7], say: '*yaaawn*' },
@@ -454,7 +457,7 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     var canRun = allowRun && !P.carry && !P.sneak && !P.push;
     if (P.running && P.dir === 'side' && clock() > (P.runGNext || 0) && P.vel > CFG.size * 2.5) {     // a little gesture while running
       P.runGNext = clock() + rnd(5, 11);
-      if (Math.random() < 0.55) { var rg = pick(RUNG); P.runG = { f: rg[0], until: clock() + rnd(0.7, 1.1) }; jingle('run'); if (Math.random() < 0.5) say(rg[1], 1); }
+      if (Math.random() < 0.3) { var rg = pick(RUNG); P.runG = { f: rg[0], until: clock() + rnd(0.3, 0.45) }; jingle('run'); if (Math.random() < 0.5) say(rg[1], 1); }
     }
     if (canRun) {
       if (!P.running && d > CFG.size * 2.8) P.running = true;
@@ -801,7 +804,7 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     if (typeof el.className === 'string') bits.push(el.className.replace(/[-_]+/g, ' '));
     return bits.filter(Boolean).join(' ').toLowerCase();
   }
-  function remarkText(el) {
+  function remarkText(el, hover) {
     var tag = el.tagName, t;
     if (/^(IMG|PICTURE|FIGURE|VIDEO|CANVAS|svg)$/i.test(tag)) {
       var r = el.getBoundingClientRect(); if (r.width < 48 || r.height < 48) return '';
@@ -823,9 +826,9 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
       if (/delete|remove|cancel/.test(lt)) return 'careful with that one!';
       if (/send|submit|save|post/.test(lt)) return 'ready to send?';
       if (/menu|more|open/.test(lt)) return 'what is in there?';
-      return t ? pick(['oh, a cool button!', '"' + t + '"… cool button!', 'I want to press "' + t + '"']) : 'oh, a cool button!';
+      return t ? (hover ? pick(['this is a button: "' + t + '"', 'a button! it says "' + t + '"']) : pick(['oh, a cool button!', '"' + t + '"… cool button!', 'I want to press "' + t + '"'])) : 'oh, a cool button!';
     }
-    if (tag === 'A') { t = textOf(el, 22); return t ? pick(['ooh, "' + t + '"…', 'where does "' + t + '" go?', 'a link! let us see']) : 'a link!'; }
+    if (tag === 'A') { t = textOf(el, 22); return t ? (hover ? pick(['a link: "' + t + '"', 'this link says "' + t + '"']) : pick(['ooh, "' + t + '"…', 'where does "' + t + '" go?', 'a link! let us see'])) : 'a link!'; }
     if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') {
       var ty = (el.type || '').toLowerCase();
       if (ty === 'password') return 'shh… a password!';
@@ -853,12 +856,14 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
     var n = clock();
     if (!CFG.comments || HID || REDUCED || n < P.remarkCool || !el || (root && root.contains(el))) return false;
     if (el.closest('[data-arijit="ignore"],[data-arijit-say]')) return false;
-    var seen = remarked.get(el); if (seen && n - seen < 60) return false;
+    var seen = remarked.get(el); if (seen && n - seen < (hover ? 20 : 60)) return false;
     var r = visibleBox(el); if (!r) return false;
-    var txt = remarkText(el); if (!txt) return false;
-    remarked.set(el, n); P.remarkCool = n + (hover ? 6 : rnd(14, 26));
+    var txt = remarkText(el, hover); if (!txt) return false;
+    remarked.set(el, n); P.remarkCool = n + (hover ? 2.5 : rnd(14, 26));
     var face = (r.left + r.width / 2) >= P.x ? 1 : -1, big = /^(IMG|PICTURE|FIGURE|VIDEO|BUTTON|A)$/i.test(el.tagName);
-    startPose(big ? 'remark' : 'ponder', 3.6); P.face = face; say(txt, 3.3);
+    startPose(big || hover ? 'remark' : 'ponder', 3.6); P.face = face; say(txt, 3.3);
+    var cy = r.top + r.height / 2, dy = cy - (P.y - CFG.size * 0.55);   // aim the finger at it
+    P.poseAnim = dy < -CFG.size * 0.8 ? pick(['pt_up', 'pt_up2']) : dy > CFG.size * 0.4 ? 'pt_down' : pick(['point', 'pt_walk', 'pt_two']);
     return true;
   }
   function remarkSomething() {
@@ -990,7 +995,7 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
       }
     }
     // resting the cursor on an image / button / link: he comments on it
-    if (mouse.el && mouse.elDone !== mouse.el && clock() - mouse.elAt > 1.4 && clock() - mouse.lastMove > 0.9 && !HID && (P.mode === 'idle' || P.mode === 'perched') && !asleep()) {
+    if (mouse.el && mouse.elDone !== mouse.el && clock() - mouse.elAt > 0.55 && clock() - mouse.lastMove > 0.35 && !HID && (P.mode === 'idle' || P.mode === 'perched') && !asleep()) {
       mouse.elDone = mouse.el; remark(mouse.el, true);
     }
     // petting: leave the cursor on him for a moment

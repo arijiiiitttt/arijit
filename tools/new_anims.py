@@ -6,8 +6,8 @@ an = {}
 def f(pre, *ids): return [f'{pre}{i:02d}' for i in ids]
 A = {}
 # ---- running (sheet14 = a, sheet15 = b): the stride is distance-synced like the walk cycles
-A['run_side'] = dict(frames=f('i',0,1,3,4)+f('j',5,4,1)+f('i',1), fps=13, stride=1.9, bob=0.016)
-A['run_fast'] = dict(frames=f('j',0,2,3,5,1,4), fps=15, stride=2.2, bob=0.018)
+A['run_side'] = dict(frames=f('i',0,1,2,3,4,5), fps=12, stride=1.7, bob=0.012)
+A['run_fast'] = dict(frames=f('j',0,1,2,3,4,5), fps=14, stride=2.2, bob=0.018)
 A['run_diag'] = dict(frames=f('j',18,19)+f('m',13,14)+f('j',21)+f('i',24), fps=12, stride=1.8, bob=0.02)
 A['run_down'] = dict(frames=f('m',19,20,18,17), fps=12, stride=1.8, bob=0.018)
 A['run_up'] = dict(frames=f('m',0,1,7,1), fps=11, stride=1.6, bob=0.018)
@@ -89,7 +89,13 @@ A['laptop_float'] = dict(frames=f('g', 1, 2, 4, 7, 9, 11, 13, 15), fps=2.2, bob=
 A['laptop_hop'] = dict(frames=f('g', 3, 5, 14, 16, 18, 20, 21, 23), fps=2.6, bob=0.04, bobHz=3.5)
 # ---- legacy names the engine still asks for, now served by the new sheets
 RUN = f('a',0,2,3,1,7,5,9,12,8,13)
-A['idle'] = dict(frames=f('d', 9), fps=1, bob=0.012, bobHz=1.7)
+A['idle'] = dict(frames=f('d', 9) + f('l', 10), fps=0.3, bob=0.012, bobHz=1.7)
+A['wt_hip'] = dict(frames=f('l', 18), fps=1, bob=0.01, bobHz=1.5)
+A['wt_hip2'] = dict(frames=f('k', 16), fps=1, bob=0.01, bobHz=1.5)
+A['wt_cross'] = dict(frames=f('l', 22), fps=1, bob=0.01, bobHz=1.5)
+A['wt_a'] = dict(frames=f('l', 10, 8), fps=0.5, bob=0.01, bobHz=1.5)
+A['wt_b'] = dict(frames=f('l', 12, 10), fps=0.6, bob=0.01, bobHz=1.5)
+A['wt_c'] = dict(frames=f('d', 9) + f('b', 3), fps=0.6, bob=0.01, bobHz=1.5)
 A['look'] = dict(frames=f('b', 3), fps=1, bob=0.01, bobHz=1.7)
 A['turn_back'] = dict(frames=f('a', 24), fps=1)
 A['walk_side'] = dict(frames=f('a',2,0,9,3,7,1,15,5), fps=8, stride=1.25, bob=0.012)
