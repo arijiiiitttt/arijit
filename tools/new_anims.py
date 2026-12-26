@@ -7,6 +7,8 @@ def f(pre, *ids): return [f'{pre}{i:02d}' for i in ids]
 A = {}
 # ---- running (sheet14 = a, sheet15 = b): the stride is distance-synced like the walk cycles
 A['run_side'] = dict(frames=f('i',0,1,2,3,4,5), fps=12, stride=1.7, bob=0.012)
+A['run_side_L'] = dict(frames=f('i',6,7,8,9,10,11), fps=12, stride=1.7, bob=0.012)
+A['run_fast_L'] = dict(frames=f('j',6,7,8,9,10,11), fps=14, stride=2.2, bob=0.018)
 A['run_fast'] = dict(frames=f('j',0,1,2,3,4,5), fps=14, stride=2.2, bob=0.018)
 A['run_diag'] = dict(frames=f('j',18,19)+f('m',13,14)+f('j',21)+f('i',24), fps=12, stride=1.8, bob=0.02)
 A['run_down'] = dict(frames=f('m',19,20,18,17), fps=12, stride=1.8, bob=0.018)
@@ -98,7 +100,8 @@ A['wt_b'] = dict(frames=f('l', 12, 10), fps=0.6, bob=0.01, bobHz=1.5)
 A['wt_c'] = dict(frames=f('d', 9) + f('b', 3), fps=0.6, bob=0.01, bobHz=1.5)
 A['look'] = dict(frames=f('b', 3), fps=1, bob=0.01, bobHz=1.7)
 A['turn_back'] = dict(frames=f('a', 24), fps=1)
-A['walk_side'] = dict(frames=f('a',2,0,9,3,7,1,15,5), fps=8, stride=1.25, bob=0.012)
+A['walk_side'] = dict(frames=f('i',0,1,2,3,4,5), fps=8, stride=1.25, bob=0.01)
+A['walk_side_L'] = dict(frames=f('i',6,7,8,9,10,11), fps=8, stride=1.25, bob=0.01)
 A['walk_down'] = dict(frames=A['run_down']['frames'], fps=8, stride=1.3, bob=0.016)
 A['walk_up'] = dict(frames=A['run_up']['frames'], fps=8, stride=1.2, bob=0.016)
 A['climb'] = dict(frames=f('a', 25, 26, 24, 26), fps=6)

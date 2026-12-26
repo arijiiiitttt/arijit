@@ -236,7 +236,7 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
 
   // t = seconds in this animation, w = distance walked (px) in it. Locomotion anims have a `stride` (in body heights per
   // full cycle) so the legs always match the ground speed; others are time based.
-  var RUNG = [['b09', 'hi!'], ['b20', 'hey!'], ['b07', 'over there!'], ['b06', 'wait!'], ['b11', '?'], ['b16', 'this way?'], ['a21', 'wheee'], ['a22', 'yay!'], ['a23', 'eek!'], ['b28', '!!'], ['b12', 'hehe'], ['b13', 'grr'], ['b23', 'late late late'], ['a11', 'got it'], ['i14', 'hi!'], ['j29', 'woo!'], ['i23', 'catch!'], ['j27', 'yay!'], ['i17', 'aaah!'], ['j25', 'eek!'], ['m29', 'haha'], ['m28', 'raaah'], ['m26', 'whoa'], ['m25', 'hmph'], ['m24', 'hehe'], ['k19', 'this way!'], ['k20', 'look!']];
+  var RUNG = [['b09', 'hi!'], ['b20', 'hey!'], ['b07', 'over there!'], ['b06', 'wait!'], ['b11', '?'], ['b16', 'this way?'], ['a21', 'wheee'], ['a22', 'yay!'], ['a23', 'eek!'], ['b28', '!!'], ['b12', 'hehe'], ['b13', 'grr'], ['b23', 'late late late'], ['a11', 'got it'], ['i14', 'hi!'], ['j29', 'woo!'], ['i23', 'catch!'], ['j27', 'yay!'], ['i17', 'aaah!'], ['j25', 'eek!'], ['m29', 'haha'], ['m28', 'raaah'], ['m26', 'whoa'], ['m25', 'hmph'], ['m24', 'hehe'], ['n03', 'woo!'], ['n09', 'hehe'], ['n10', 'ow ow'], ['n13', 'yay!'], ['n22', 'hi!'], ['n28', 'phew'], ['n11', 'grr'], ['k19', 'this way!'], ['k20', 'look!']];
   function frameNameOf(animName, t, w) {
     if (P.runG && clock() < P.runG.until && (animName === 'run_side' || animName === 'run_fast' || animName === 'run_diag') && ATLAS.frames[P.runG.f]) return P.runG.f;
     var a = ANIMS[animName] || ANIMS.idle, names = a.frames, n = names.length, i;
@@ -253,14 +253,15 @@ var COSTUMES = Object.keys(ANIMS).filter(function (k) { return k.indexOf('cos_')
   function frameNow() { return ATLAS.frames[frameNameOf(P.anim, P.animT, P.walked)]; }
 
   function render() {
-    var name = frameNameOf(P.anim, P.animT, P.walked), f = ATLAS.frames[name], h;
+    var natL = P.face < 0 && ANIMS[P.anim + '_L'] && !(P.runG && clock() < P.runG.until), rAnim = natL ? P.anim + '_L' : P.anim;   // real left-facing art: no mirroring (keeps the S readable)
+    var name = frameNameOf(rAnim, P.animT, P.walked), f = ATLAS.frames[name], h;
     var lift = P.z + bobOf(P.anim, P.animT, P.walked) - scr.sy;
     if (P.hide) { hideLayer(spriteEl); shadowEl.style.display = 'none'; h = f.h * sc(); }
     else {
       shadowEl.style.display = 'block';
       var lt = P.moving ? (P.running ? 5.5 : 1.8) * Math.min(1, P.vel / (CFG.size * 1.2)) : 0;
       P.lean += (lt - P.lean) * 0.18;
-      h = draw(spriteEl, name, P.x, P.y, P.face, lift, Math.abs(P.lean) < 0.05 ? 0 : P.lean);
+      h = draw(spriteEl, name, P.x, P.y, natL ? 1 : P.face, lift, Math.abs(P.lean) < 0.05 ? 0 : P.lean);
       var shrink = 1 - Math.min(P.z / (CFG.size * 1.2), 0.5);
       shadowEl.style.transform = 'translate3d(' + (P.x - CFG.size * 0.275) + 'px,' + (P.y + scr.sy - CFG.size * 0.05) + 'px,0) scaleX(' + shrink + ')';
     }

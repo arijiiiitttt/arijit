@@ -69,6 +69,7 @@ for name, e in spec['frames'].items():
         im = Image.fromarray(arr.astype(np.uint8), 'RGBA'); im = im.crop(im.getbbox())
     im = resize_pm(im, e['scale']); bb = im.getbbox(); im = im.crop(bb)
     a = np.array(im)[..., 3].astype(np.float32); h = im.height; lo = a[int(h * .3):]
+    if e.get('anchor') == 'upper': lo = a[int(h * .06):int(h * .62)]      # runners: pin the head/torso so only the legs and arms swing
     xs = np.arange(im.width)[None, :]; ax = float((lo * xs).sum() / max(lo.sum(), 1))
     items.append((name, im, ax))
 items.sort(key=lambda t: -t[1].height)
